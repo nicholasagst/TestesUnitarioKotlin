@@ -4,7 +4,7 @@ fun countXO(str: String): Boolean {
     val strlower = str.lowercase()
 
     var i = 0
-    var countX = 0
+    var countX = 10
     var countO = 0
     while (i < strlower.length) {
         if (strlower[i] == 'x') {
@@ -17,4 +17,8 @@ fun countXO(str: String): Boolean {
 
     return countO == countX && countO != 0
 
+}
+
+fun abc(){
+    throw IndexOutOfBoundsException()
 }
