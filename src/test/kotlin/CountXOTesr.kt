@@ -1,17 +1,17 @@
 import org.example.countXO
 import org.junit.jupiter.api.*
 
-class MainTest {
+class CountXOTesr {
     @Test
     @DisplayName("Teste método xxoo")
     fun testCountXO() {
         Assertions.assertTrue(countXO("xxoo"))
         Assertions.assertTrue(countXO("xXoo"))
         Assertions.assertTrue(countXO("xxOo"))
-        Assertions.assertTrue(countXO("xxoox"))
+        Assertions.assertFalse(countXO("xxoox"))
 
-        Assertions.assertAll(
-            { Assertions.assertTrue(countXO("xxoox")) },
+        Assertions.assertAll(//Usando assertAll verificamos todos os testes de uma vez e verificamos depois quais deram erro .
+            { Assertions.assertFalse(countXO("xxooX")) },
             { Assertions.assertTrue(countXO("xxoo")) },
             { Assertions.assertTrue(countXO("xxOo")) },
             { Assertions.assertTrue(countXO("Xxoo")) })
@@ -28,6 +28,13 @@ class MainTest {
         Assumptions.assumeTrue(countXO("xxoo"))
 
         Assertions.assertTrue(countXO("xxoo"))
+    }
+
+    @Test
+    fun rodaBaseadoEmCondicao(){
+        Assumptions.assumeTrue(countXO("xxoo"))
+
+        Assertions.assertEquals(true, countXO("xxoo"))
     }
 
 

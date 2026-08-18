@@ -17,3 +17,4 @@ fun portaria(idade: Int, tipo: String, codigo: String): String {
         "Negado. Convite inválido."
     }
 }
+
